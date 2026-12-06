@@ -1,3 +1,79 @@
-.appheading{
-  color: red;
+* {
+  margin: 0px;
+  padding: 0px;
+}
+
+.parent {
+  background-color: #222;
+  padding: 30px;
+  color: white;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  height: 350px;
+  width: 300px;
+  background-color: white;
+  color: black;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.center {
+  margin-top: 20px;
+}
+.top img {
+  height: 80px;
+  width: 80px;
+  border-radius: 100px;
+  background-size: cover;
+  border: 1px solid gray;
+  object-fit: cover;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.buttonLight {
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 16px;
+  border-radius: 5px;
+}
+
+.buttonsgrp {
+  display: flex;
+  gap: 5px;
+  margin: 15px 0px;
+}
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-content: center;
+  align-items: center;
+  border-top: 1px solid gray;
+  padding-top: 20px;
+}
+span {
+  font-size: 14px;
+  font-weight: 500;
+}
+.buttondark {
+  background-color: #222;
+  color: white;
+  padding: 5px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+}
+svg.lucide.lucide-bookmark {
+  width: 20px;
+  height: 20px;
 }
