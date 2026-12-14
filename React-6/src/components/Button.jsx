@@ -1,0 +1,23 @@
+import React from "react";
+import { useContext } from "react";
+import { themeContextData } from "../context/ThemeContext";
+
+const Button = () => {
+  const [theme, setTheme] = useContext(themeContextData);
+
+  const changeTheme = () => {
+    if(theme==='light'){
+        setTheme("dark");
+    }else{
+        setTheme("light");
+    }
+  };
+
+  return (
+    <div>
+      <button onClick={changeTheme}>Change Theme</button>
+    </div>
+  );
+};
+
+export default Button;
