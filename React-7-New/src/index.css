@@ -1,6 +1,13 @@
-h1{
-  background-color: red;
-  color: white;
-  display: inline-block;
-  padding: 5px;
+.displayCal {
+  width: 500px;
+  height: 450px;
+  border: 1px solid black;
+  padding: 25px;
+  margin: 15px;
+  border-radius: 15px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: space-between;
 }
