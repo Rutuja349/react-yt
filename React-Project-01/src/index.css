@@ -1,0 +1,36 @@
+.app-container {
+    display: flex;
+}
+.content{
+    width: 100%;
+}
+.sidebar{
+    min-height: 800px;
+}
+.post-card{
+    margin: 20px;
+    width: 350px;
+}
+.postList-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 20px;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.reactions-badge {
+    padding: 10px;
+    margin: 0px;
+    margin-top: 18px;
+}
+
+.reactions-badge p {
+    padding: 0px;
+    margin: 0px;
+}
