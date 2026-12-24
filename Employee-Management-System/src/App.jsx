@@ -1,4 +1,3 @@
-
 import React, { useContext, useEffect, useState } from "react";
 import Login from "./components/auth/Login";
 import EmployeeDashboard from "./components/dashboard/EmployeeDashboard";
@@ -6,7 +5,6 @@ import AdminDashboard from "./components/dashboard/AdminDashboard";
 import { AuthContext } from "./context/AuthProvider";
 
 const App = () => {
-
   const [user, setUser] = useState(null);
   const [loggedInUserData, setLoggedInUserData] = useState(null);
 
@@ -22,11 +20,8 @@ const App = () => {
 
         if (parsedUser.role === "admin") {
           setUser("admin");
-        }
-        else if (parsedUser.role === "employee") {
-          const employee = userData.find(
-            (e) => e.email === parsedUser.email
-          );
+        } else if (parsedUser.role === "employee") {
+          const employee = userData.find((e) => e.email === parsedUser.email);
 
           if (employee) {
             setUser("employee");
@@ -42,43 +37,34 @@ const App = () => {
   }, [userData]);
 
   const handleLogin = (email, password) => {
-
     // Admin Login
     if (email === "admin@gmail.com" && password === "123") {
-
-      localStorage.setItem(
-        "loggedInUser",
-        JSON.stringify({ role: "admin" })
-      );
+      localStorage.setItem("loggedInUser", JSON.stringify({ role: "admin" }));
 
       setUser("admin");
     }
 
     // Employee Login
     else if (userData) {
-
       const employee = userData.find(
-        (e) => email === e.email && e.password === password
+        (e) => email === e.email && e.password === password,
       );
 
       if (employee) {
-
         localStorage.setItem(
           "loggedInUser",
           JSON.stringify({
             role: "employee",
             data: "employee",
-            email: employee.email
-          })
+            email: employee.email,
+          }),
         );
 
         setUser("employee");
         setLoggedInUserData(employee);
-
       } else {
         alert("Invalid email or password");
       }
-
     } else {
       alert("Invalid");
     }
@@ -91,10 +77,7 @@ const App = () => {
       {user === "admin" ? (
         <AdminDashboard changeUser={setUser} />
       ) : user === "employee" && loggedInUserData ? (
-        <EmployeeDashboard
-          changeUser={setUser}
-          data={loggedInUserData}
-        />
+        <EmployeeDashboard changeUser={setUser} data={loggedInUserData} />
       ) : null}
     </>
   );
